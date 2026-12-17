@@ -1,0 +1,912 @@
+/* Checkpoint website (D-046). Built into site/ by tool/build_site.dart.
+ *
+ * Colours are the app's (lib/app/theme/checkpoint_colors.dart, D-039):
+ * test/site/site_test.dart checks every --token below against
+ * CheckpointColors, light and dark, so keep the names and values in step. */
+
+@font-face {
+  font-family: "Newsreader";
+  src: url("/fonts/Newsreader.ttf") format("truetype");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --background: #F5F3EE;
+  --surface: #FFFFFF;
+  --surface-raised: #ECE9E2;
+  --border: #DDD9D0;
+  --text-primary: #211F1C;
+  --text-secondary: #6A655C;
+  --accent: #8F5E00;
+  --accent-text: #7D5200;
+  --on-accent: #FFFFFF;
+
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --gutter: 1rem;
+  --radius: 0.75rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --background: #161514;
+    --surface: #211F1C;
+    --surface-raised: #2C2925;
+    --border: #39352F;
+    --text-primary: #EEEAE2;
+    --text-secondary: #A39D92;
+    --accent: #E0B062;
+    --accent-text: #E0B062;
+    --on-accent: #161514;
+  }
+}
+
+/* In dark mode, the inverted band on the landing page turns light. */
+@media (prefers-color-scheme: dark) {
+  :root .invert {
+    color-scheme: light;
+    --background: #F5F3EE;
+    --surface: #FFFFFF;
+    --surface-raised: #ECE9E2;
+    --border: #DDD9D0;
+    --text-primary: #211F1C;
+    --text-secondary: #6A655C;
+    --accent: #8F5E00;
+    --accent-text: #7D5200;
+    --on-accent: #FFFFFF;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+/* Links within a page glide to their section instead of jumping. */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+[id] { scroll-margin-top: 1.5rem; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+  color: var(--text-primary);
+  font: 1.0625rem/1.6 var(--sans);
+  overflow-wrap: break-word;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 2rem var(--gutter) 4rem;
+}
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 600;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+h1 { font-size: 2rem; margin: 0 0 1rem; }
+h2 { font-size: 1.5rem; margin: 2.5rem 0 0.75rem; }
+h3 { font-size: 1.25rem; margin: 1.75rem 0 0.5rem; }
+
+a { color: var(--accent-text); text-underline-offset: 0.15em; }
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.skip {
+  position: absolute;
+  left: var(--gutter);
+  top: -100px;
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  border-radius: var(--radius);
+}
+.skip:focus { top: 0.5rem; }
+
+/* Header and footer */
+
+.site-header,
+.site-footer {
+  width: 100%;
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.site-header { padding-top: 0.75rem; }
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  color: var(--text-primary);
+  font: 600 1.375rem/1 var(--serif);
+  text-decoration: none;
+}
+
+.brand-mark { width: 1.5rem; height: 1.5rem; color: var(--accent); }
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding-block: 1rem 2rem;
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+}
+
+.site-footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+}
+
+.site-footer p { margin: 0.5rem 0 0; }
+
+/* Landing page (D-051).
+ *
+ * The idea is day and night: the app has a light and a dark appearance,
+ * so the hero is split between them, with the same screen in each, and
+ * every screenshot below follows the visitor's own setting. .theme-light
+ * and .theme-dark set the app's tokens for one part of the page (the site
+ * test checks them against CheckpointColors too).
+ *
+ * No scripts: the demos are radio buttons and checkboxes. The only motion
+ * nobody asked for is the hero arriving; everything else answers a click. */
+
+.theme-light {
+  color-scheme: light;
+  --background: #F5F3EE;
+  --surface: #FFFFFF;
+  --surface-raised: #ECE9E2;
+  --border: #DDD9D0;
+  --text-primary: #211F1C;
+  --text-secondary: #6A655C;
+  --accent: #8F5E00;
+  --accent-text: #7D5200;
+  --on-accent: #FFFFFF;
+}
+
+.invert,
+.theme-dark {
+  color-scheme: dark;
+  --background: #161514;
+  --surface: #211F1C;
+  --surface-raised: #2C2925;
+  --border: #39352F;
+  --text-primary: #EEEAE2;
+  --text-secondary: #A39D92;
+  --accent: #E0B062;
+  --accent-text: #E0B062;
+  --on-accent: #161514;
+}
+
+body.landing { overflow-x: clip; }
+.landing main {
+  max-width: 72rem;
+  padding-top: 0;
+}
+.landing .site-footer { max-width: 72rem; }
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Header: the wordmark and the section links sit together on the light
+ * side, set like a running head. */
+
+.site-header {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.landing .site-header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  max-width: 72rem;
+  padding-top: 1rem;
+  color: var(--text-primary);
+}
+
+.site-nav { display: none; }
+.site-nav ul {
+  display: flex;
+  gap: 1.75rem;
+  margin: 0;
+  padding: 0 0 0 2rem;
+  border-inline-start: 1px solid var(--border);
+  list-style: none;
+}
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 calc(50% + 0.75em) / 0 1px no-repeat;
+  transition: color 150ms ease, background-size 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  color: var(--text-primary);
+  background-size: 100% 1px;
+}
+.site-nav a:active { opacity: 0.6; transition: none; }
+
+/* Hero: the light half and the dark half, with the seam between the two
+ * phones. One grid places the copy, both phones and the dark panel, so
+ * the seam always lands in the gap between the phones. */
+
+.hero {
+  --ph: clamp(9.5rem, 40vw, 15.5rem);
+  display: grid;
+  grid-template-columns:
+    [full-start] var(--gutter) [content-start] 1fr 0.75rem [seam] 0.75rem 1fr [content-end] var(--gutter) [full-end];
+  grid-template-rows: auto auto;
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  padding-top: 6rem;
+  overflow: hidden;
+  background: var(--background);
+  color: var(--text-primary);
+}
+
+.hero-copy {
+  grid-column: content-start / content-end;
+  grid-row: 1;
+  padding-bottom: 3rem;
+}
+
+.hero h1 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(2.75rem, 11vw, 4.625rem);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.hero h1 span { display: inline-block; white-space: nowrap; }
+
+.lede {
+  max-width: 31rem;
+  margin: 0 0 2.5rem;
+  color: var(--text-secondary);
+  font-size: 1.1875rem;
+  line-height: 1.55;
+}
+
+.launch {
+  max-width: 27rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--text-primary);
+}
+.launch p { margin: 0; }
+.launch-line {
+  font: 500 1.375rem/1.25 var(--serif);
+  letter-spacing: -0.01em;
+}
+.nowrap { white-space: nowrap; }
+.launch-note {
+  margin-top: 0.35rem !important;
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+}
+
+.hero-night {
+  grid-column: seam / full-end;
+  grid-row: 2;
+  background: var(--background);
+}
+
+.hero .phone {
+  grid-row: 2;
+  align-self: start;
+  width: var(--ph);
+  margin-bottom: calc(var(--ph) * -0.7);
+}
+.hero-day-phone { grid-column: 2 / 3; justify-self: end; }
+.hero .hero-night-phone { grid-column: 5 / 6; justify-self: start; margin-top: 3.5rem; }
+
+/* The phones: plain captures in a thin bezel, so the screen reads first. */
+
+.phone {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0.375rem solid rgb(20 19 18);
+  border-radius: 2.25rem;
+  background: rgb(20 19 18);
+  box-shadow: 0 1.75rem 3rem -1.75rem rgb(20 19 18 / 0.55);
+}
+.hero .phone { border-radius: calc(var(--ph) * 0.15); }
+.theme-dark.phone,
+.theme-dark .phone {
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.07),
+    0 1.75rem 3rem -1.5rem rgb(0 0 0 / 0.8);
+}
+
+/* Sections */
+
+.landing main > section:not(.hero) { margin-top: clamp(6rem, 14vw, 10rem); }
+
+.landing h2 {
+  margin: 0 0 1.25rem;
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+
+.feature {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+}
+.feature picture {
+  display: block;
+  width: min(100%, 18rem);
+  margin-inline: auto;
+}
+.feature-copy { max-width: 34rem; }
+.feature-copy > p { color: var(--text-secondary); }
+
+.statuses {
+  display: grid;
+  gap: 1.25rem 2rem;
+  margin: 2rem 0 0;
+}
+.statuses div {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+.statuses dt { font: 600 1.25rem/1.3 var(--serif); }
+.statuses dd {
+  margin: 0.25rem 0 0;
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+}
+
+/* Reviews: the words, a working piece of the app, and the share card. */
+
+.reviews {
+  display: grid;
+  gap: 3rem;
+  align-items: start;
+}
+.reviews-copy { max-width: 32rem; }
+.reviews-copy p { color: var(--text-secondary); }
+.try-hint {
+  margin-top: 1.5rem;
+  color: var(--text-primary) !important;
+  font-weight: 600;
+}
+
+.demo {
+  display: grid;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 27rem;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface);
+}
+
+.demo-head { display: flex; gap: 1rem; align-items: center; }
+.demo-head img {
+  width: 3.75rem;
+  height: auto;
+  border-radius: 0.375rem;
+}
+.demo-head p { margin: 0; }
+.demo-title { font: 600 1.25rem/1.2 var(--serif); }
+.demo-meta {
+  margin-top: 0.2rem !important;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+.demo fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.demo legend {
+  margin-bottom: 0.6rem;
+  padding: 0;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.chips legend { width: 100%; }
+.chips label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 0.625rem;
+  cursor: pointer;
+  font-size: 0.9375rem;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 100ms ease-out;
+}
+.chips label:hover { border-color: var(--text-secondary); }
+.chips label:active { transform: scale(0.97); }
+.chips input:checked + label {
+  border-color: var(--accent);
+  background: var(--surface-raised);
+  font-weight: 600;
+}
+
+.demo input:focus-visible + label,
+.chapter-demo input:focus-visible ~ .chapter-foot .text-btn {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.rate-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
+
+.stars {
+  position: relative;
+  flex: none;
+  width: 12.5rem;
+  height: 2.5rem;
+}
+.stars-track,
+.stars-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 100%;
+  -webkit-mask: url("/img/star.svg") left / 2.5rem 2.5rem repeat-x;
+  mask: url("/img/star.svg") left / 2.5rem 2.5rem repeat-x;
+}
+.stars-track { background: var(--surface-raised); }
+.stars-fill {
+  width: 0;
+  background: var(--accent);
+  transition: width 120ms ease-out;
+}
+.stars-hits {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+}
+.stars-hits label { cursor: pointer; }
+
+.rate:has(#r1:checked) .stars-fill { width: 10%; }
+.rate:has(#r2:checked) .stars-fill { width: 20%; }
+.rate:has(#r3:checked) .stars-fill { width: 30%; }
+.rate:has(#r4:checked) .stars-fill { width: 40%; }
+.rate:has(#r5:checked) .stars-fill { width: 50%; }
+.rate:has(#r6:checked) .stars-fill { width: 60%; }
+.rate:has(#r7:checked) .stars-fill { width: 70%; }
+.rate:has(#r8:checked) .stars-fill { width: 80%; }
+.rate:has(#r9:checked) .stars-fill { width: 90%; }
+.rate:has(#r10:checked) .stars-fill { width: 100%; }
+/* Hovering previews a rating; it comes later, so it wins. */
+.stars:has(label[for="r1"]:hover) .stars-fill { width: 10%; }
+.stars:has(label[for="r2"]:hover) .stars-fill { width: 20%; }
+.stars:has(label[for="r3"]:hover) .stars-fill { width: 30%; }
+.stars:has(label[for="r4"]:hover) .stars-fill { width: 40%; }
+.stars:has(label[for="r5"]:hover) .stars-fill { width: 50%; }
+.stars:has(label[for="r6"]:hover) .stars-fill { width: 60%; }
+.stars:has(label[for="r7"]:hover) .stars-fill { width: 70%; }
+.stars:has(label[for="r8"]:hover) .stars-fill { width: 80%; }
+.stars:has(label[for="r9"]:hover) .stars-fill { width: 90%; }
+.stars:has(label[for="r10"]:hover) .stars-fill { width: 100%; }
+.stars:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.score {
+  white-space: nowrap;
+  font: 600 1.75rem/1 var(--serif);
+  font-variant-numeric: tabular-nums;
+}
+.score::after { content: "Tap a star"; color: var(--text-secondary); font: 400 0.875rem/1.3 var(--sans); }
+.rate:has(#r1:checked) .score::after { content: "0.5"; font: inherit; color: inherit; }
+.rate:has(#r2:checked) .score::after { content: "1"; font: inherit; color: inherit; }
+.rate:has(#r3:checked) .score::after { content: "1.5"; font: inherit; color: inherit; }
+.rate:has(#r4:checked) .score::after { content: "2"; font: inherit; color: inherit; }
+.rate:has(#r5:checked) .score::after { content: "2.5"; font: inherit; color: inherit; }
+.rate:has(#r6:checked) .score::after { content: "3"; font: inherit; color: inherit; }
+.rate:has(#r7:checked) .score::after { content: "3.5"; font: inherit; color: inherit; }
+.rate:has(#r8:checked) .score::after { content: "4"; font: inherit; color: inherit; }
+.rate:has(#r9:checked) .score::after { content: "4.5"; font: inherit; color: inherit; }
+.rate:has(#r10:checked) .score::after { content: "5"; font: inherit; color: inherit; }
+
+.demo-review {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+.demo-review-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin: 0;
+  font-size: 0.875rem;
+}
+.demo-name { color: var(--text-secondary); }
+.demo-tag { color: var(--accent-text); font-weight: 600; }
+.spoiler-text {
+  margin: 0.75rem 0 1rem;
+  font: 1.125rem/1.5 var(--serif);
+  filter: blur(6px);
+  user-select: none;
+  transition: filter 250ms ease;
+}
+.demo-review:has(#spoiler:checked) .spoiler-text { filter: none; user-select: auto; }
+
+.demo-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.text-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 0.625rem;
+  cursor: pointer;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  transition: border-color 150ms ease, transform 100ms ease-out;
+}
+.text-btn:hover { border-color: var(--text-secondary); }
+.text-btn:active { transform: scale(0.97); }
+
+.reveal-hide { display: none; }
+.demo-review:has(#spoiler:checked) .reveal-show,
+.chapter-demo:has(#show-chapters:checked) .reveal-show { display: none; }
+.demo-review:has(#spoiler:checked) .reveal-hide,
+.chapter-demo:has(#show-chapters:checked) .reveal-hide { display: inline; }
+.demo-review:has(#spoiler:focus-visible) .reveal-btn {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.heart {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  transition: fill 150ms ease, transform 200ms cubic-bezier(0.3, 1.5, 0.6, 1);
+}
+#like:checked + .like-btn { border-color: var(--accent); }
+#like:checked + .like-btn .heart { fill: var(--accent); stroke: var(--accent); transform: scale(1.12); }
+#like:checked + .like-btn .like-text::after { content: "d"; }
+
+.share {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  margin: 0;
+}
+.share-card {
+  display: block;
+  width: min(100%, 15rem);
+  height: auto;
+  border-radius: 1rem;
+  box-shadow: 0 1.5rem 3rem -1.75rem rgb(20 19 18 / 0.6);
+}
+.share h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.625rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+.share p { max-width: 28rem; margin: 0; color: var(--text-secondary); }
+
+/* Chapters: a list like the app's, with the names hidden. */
+
+.chapters {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  padding: clamp(4.5rem, 10vw, 7rem) max(var(--gutter), calc((100vw - 70rem) / 2));
+  background: var(--background);
+  color: var(--text-primary);
+}
+.chapters-copy { max-width: 32rem; }
+.chapters-copy p { color: var(--text-secondary); }
+
+.chapter-demo { width: 100%; max-width: 30rem; }
+.chapter-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--text-primary);
+}
+.chapter-list li {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr auto;
+  gap: 0.75rem;
+  align-items: center;
+  min-height: 3.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.ch-no {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+.ch-name {
+  font: 500 1.125rem/1.3 var(--serif);
+  filter: blur(6px);
+  user-select: none;
+  transition: filter 250ms ease;
+}
+.chapter-demo:has(#show-chapters:checked) .ch-name { filter: none; user-select: auto; }
+
+.mini-stars {
+  width: 5rem;
+  height: 1rem;
+  background:
+    linear-gradient(90deg, var(--accent) var(--fill), var(--surface-raised) var(--fill));
+  -webkit-mask: url("/img/star.svg") left / 1rem 1rem repeat-x;
+  mask: url("/img/star.svg") left / 1rem 1rem repeat-x;
+}
+.m5 { --fill: 50%; }
+.m7 { --fill: 70%; }
+.m8 { --fill: 80%; }
+.m9 { --fill: 90%; }
+.m10 { --fill: 100%; }
+
+.chapter-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 1.25rem;
+}
+.demo-note { color: var(--text-secondary); font-size: 0.875rem; }
+
+/* Light by day, dark by night: the band is there twice, a light copy and
+ * a dark copy on top of it. The switch sends a hard edge across, like the
+ * seam in the hero, revealing the dark copy, so the text, the switch and
+ * the phone all change exactly where the edge is. The dark copy is hidden
+ * from screen readers; clipped-away parts of it don't take clicks. A
+ * checkbox and :has(), so still no scripts. */
+
+.appearance {
+  position: relative;
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  overflow: hidden;
+}
+.appearance-layer {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+  padding: clamp(4.5rem, 10vw, 7rem) max(var(--gutter), calc((100vw - 70rem) / 2));
+  background: var(--background);
+  color: var(--text-primary);
+}
+.appearance-night {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 900ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+.appearance:has(#look:checked) .appearance-night { clip-path: inset(0); }
+
+.appearance-copy { max-width: 30rem; }
+.appearance-copy p { color: var(--text-secondary); }
+.appearance-phone { width: min(100%, 18rem); margin-inline: auto; }
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 48px;
+  margin-top: 1rem;
+  cursor: pointer;
+  user-select: none;
+}
+.switch-word { color: var(--text-secondary); font-size: 0.9375rem; }
+.switch-light,
+.appearance:has(#look:checked) .switch-dark { color: var(--text-primary); font-weight: 600; }
+.appearance:has(#look:checked) .switch-light { color: var(--text-secondary); font-weight: 400; }
+
+.switch-track {
+  position: relative;
+  width: 3.5rem;
+  height: 2rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface-raised);
+}
+.switch-thumb {
+  position: absolute;
+  top: 0.1875rem;
+  left: 0.1875rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--text-primary);
+  transition: transform 450ms cubic-bezier(0.3, 1.3, 0.5, 1), width 150ms ease-out;
+}
+.switch:active .switch-thumb { width: 1.875rem; }
+.appearance:has(#look:checked) .switch-thumb { transform: translateX(1.5rem); }
+.appearance:has(#look:checked) .switch:active .switch-thumb { transform: translateX(1.125rem); }
+.appearance:has(#look:focus-visible) .switch-track {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .appearance-night {
+    clip-path: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 200ms ease, visibility 200ms;
+  }
+  .appearance:has(#look:checked) .appearance-night { opacity: 1; visibility: visible; }
+}
+
+/* Also in Checkpoint: a ruled index, not cards. */
+
+.details-list {
+  display: grid;
+  gap: 0 3rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.details-list li {
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+.details-list h3 {
+  margin: 0 0 0.3rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.details-list p { margin: 0; color: var(--text-secondary); }
+
+/* Closing: a last word before the footer. */
+
+.closing {
+  padding-bottom: 4rem;
+}
+.closing-mark { width: 2rem; height: 2rem; color: var(--accent); }
+.closing h2 {
+  max-width: 20ch;
+  margin: 1.25rem 0 1rem;
+}
+.closing p { margin: 0; color: var(--text-secondary); font-size: 1.125rem; }
+
+.trademarks { font-size: 0.75rem; }
+
+/* The one moment of motion: the hero arrives. */
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy { animation: arrive 700ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .hero-day-phone { animation: rise 1000ms 120ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .hero-night-phone { animation: rise 1000ms 240ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  @keyframes arrive { from { opacity: 0; transform: translateY(0.75rem); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(3rem); } }
+}
+
+@media (min-width: 40rem) {
+  .statuses { grid-template-columns: 1fr 1fr; }
+  .details-list { grid-template-columns: 1fr 1fr; }
+  .share { grid-template-columns: auto 1fr; gap: 2.5rem; }
+}
+
+@media (min-width: 56rem) {
+  .hero {
+    --ph: clamp(11rem, 18vw, 15.75rem);
+    grid-template-columns:
+      [full-start] minmax(var(--gutter), 1fr)
+      [content-start] minmax(20rem, 31.5rem) minmax(1.5rem, 3rem) var(--ph) 1.25rem
+      [seam] 1.25rem var(--ph) minmax(1rem, 2.5rem)
+      [content-end] minmax(var(--gutter), 1fr) [full-end];
+    grid-template-rows: 1fr;
+    min-height: min(52rem, 100svh);
+    padding-top: 0;
+  }
+  .hero-copy {
+    grid-column: content-start / span 1;
+    grid-row: 1;
+    align-self: center;
+    padding-block: 7rem 5rem;
+  }
+  .hero-night { grid-row: 1; }
+  .hero .phone {
+    grid-row: 1;
+    align-self: start;
+    margin: 0 0 -24rem;
+  }
+  .hero .hero-day-phone { grid-column: 4 / 5; margin-top: 8rem; }
+  .hero .hero-night-phone { grid-column: 7 / 8; margin-top: 12.5rem; }
+
+  .feature { grid-template-columns: 5fr 7fr; gap: 4rem; }
+  .feature picture { margin-inline: 0 auto; }
+  .feature-flip picture { order: 2; margin-inline: auto 0; }
+  .feature-flip .feature-copy { justify-self: start; }
+
+  .reviews { grid-template-columns: 6fr 6fr; column-gap: 4rem; row-gap: 6rem; }
+  .demo { justify-self: end; }
+  .share { grid-column: 1 / -1; grid-template-columns: 15rem minmax(0, 28rem); gap: 3rem; }
+
+  .chapters { grid-template-columns: 6fr 6fr; gap: 4rem; }
+  .chapter-demo { justify-self: end; }
+  .chapter-list li { grid-template-columns: 5.5rem 1fr auto; gap: 1rem; }
+  .mini-stars { width: 6.25rem; height: 1.25rem; -webkit-mask-size: 1.25rem; mask-size: 1.25rem; }
+
+  .appearance-layer { grid-template-columns: 6fr 6fr; gap: 4rem; }
+  .appearance-phone { margin-inline: auto 3rem; }
+
+  .details { display: grid; grid-template-columns: 4fr 8fr; gap: 3rem; }
+  .details h2 { margin: 0; }
+  .details-list { margin: 0; }
+}
+
+@media (min-width: 60rem) {
+  .site-nav { display: block; }
+}
+
+/* Legal pages and the 404 page */
+
+.prose h1 { font-size: 2rem; }
+.prose li + li { margin-top: 0.25rem; }
+.draft { color: var(--text-secondary); font-style: italic; }
+
+.not-found { padding-block: 3rem; }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 1.25rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  text-decoration: none;
+}

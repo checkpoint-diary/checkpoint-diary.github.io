@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Checkpoint · A journal for your games</title>
+<meta name="description" content="Checkpoint is a journal for the games you play: log, rate, review and make lists.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Checkpoint">
+<meta property="og:title" content="Checkpoint">
+<meta property="og:description" content="Checkpoint is a journal for the games you play: log, rate, review and make lists.">
+<meta property="og:image" content="https:&#47;&#47;checkpoint-diary.github.io&#47;img&#47;social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Checkpoint: Every game leaves a story. Coming soon to Google Play and the App Store.">
+<link rel="canonical" href="https:&#47;&#47;checkpoint-diary.github.io&#47;">
+<meta property="og:url" content="https:&#47;&#47;checkpoint-diary.github.io&#47;">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F5F3EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161514" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-512.png">
+<link rel="preload" href="/fonts/Newsreader.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="landing">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header theme-light">
+<a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M14 0H26V4H92L76 30L92 56H26V100H14Z" fill="currentColor"/></svg><span>Checkpoint</span></a>
+<nav class="site-nav" aria-label="On this page">
+<ul>
+<li><a href="#diary">Diary</a></li>
+<li><a href="#reviews">Reviews</a></li>
+<li><a href="#chapters">Chapters</a></li>
+<li><a href="#profile">Profile</a></li>
+</ul>
+</nav>
+</header>
+<main id="main">
+<section class="hero theme-light" aria-labelledby="hero-title">
+<div class="hero-night theme-dark" aria-hidden="true"></div>
+<div class="hero-copy">
+<h1 id="hero-title"><span>Every game</span> <span>leaves a story.</span></h1>
+<p class="lede">Checkpoint is a diary for the games you play. Log what you’re playing, rate it in half stars, write what it meant to you, and see what other players thought.</p>
+<div class="launch">
+<p class="launch-line">Coming soon for <span class="nowrap">Android™ and iPhone®</span></p>
+<p class="launch-note">In testing now. The store links will be here on launch day.</p>
+</div>
+</div>
+<img class="phone hero-day-phone" src="/img/game-light.webp" width="720" height="1566" alt="Checkpoint’s page for Red Dead Redemption 2, in light and in dark: the cover, a Playing status with four stars, and the game’s average rating." decoding="async" fetchpriority="high">
+<img class="phone hero-night-phone theme-dark" src="/img/game.webp" width="720" height="1566" alt="" decoding="async">
+</section>
+
+<section class="feature" id="diary" aria-labelledby="diary-title">
+<picture>
+<source srcset="/img/browse.webp" media="(prefers-color-scheme: dark)">
+<img class="phone" src="/img/browse-light.webp" width="720" height="1566" alt="Checkpoint’s Highly rated list: a grid of covers including Super Metroid, The Legend of Zelda: A Link to the Past and Elden Ring, with genre and platform filters." loading="lazy" decoding="async">
+</picture>
+<div class="feature-copy">
+<h2 id="diary-title">Everything you’ve played, kept in one place</h2>
+<p>Find any game, from this week’s releases to the ones you played as a kid, and give it a place on your shelf. Add the dates, the platform and the hours you put in. Expansions and DLC sit with their game.</p>
+<dl class="statuses">
+<div><dt>Playing</dt><dd>What you’re on right now.</dd></div>
+<div><dt>Played</dt><dd>Finished, and ready for a rating.</dd></div>
+<div><dt>Abandoned</dt><dd>Not every game is for you, and that’s fine.</dd></div>
+<div><dt>Want to Play</dt><dd>Your backlog, kept as a list rather than a guilt pile.</dd></div>
+</dl>
+</div>
+</section>
+
+<section class="reviews" id="reviews" aria-labelledby="reviews-title">
+<div class="reviews-copy">
+<h2 id="reviews-title">Say what it meant</h2>
+<p>Rate in half stars and write as much or as little as you like. Mark a review as a spoiler and it stays blurred until someone chooses to read it, so nobody’s ending gets ruined. Other players can like your review and reply.</p>
+<p class="try-hint">Try it here. Nothing on this page is saved.</p>
+</div>
+
+<div class="demo">
+<div class="demo-head">
+<img src="/img/covers/rdr2.webp" width="240" height="340" alt="" loading="lazy" decoding="async">
+<div>
+<p class="demo-title">Red Dead Redemption 2</p>
+<p class="demo-meta">2018, Rockstar Games</p>
+</div>
+</div>
+
+<fieldset class="chips">
+<legend>Status</legend>
+<input class="sr" type="radio" name="status" id="st-playing"><label for="st-playing">Playing</label>
+<input class="sr" type="radio" name="status" id="st-played" checked><label for="st-played">Played</label>
+<input class="sr" type="radio" name="status" id="st-want"><label for="st-want">Want to Play</label>
+<input class="sr" type="radio" name="status" id="st-dropped"><label for="st-dropped">Abandoned</label>
+</fieldset>
+
+<fieldset class="rate">
+<legend>Your rating</legend>
+<div class="rate-row">
+<div class="stars">
+<span class="stars-track"></span>
+<span class="stars-fill"></span>
+<div class="stars-hits">
+<input class="sr" type="radio" name="rating" id="r1"><label for="r1"><span class="sr">Half a star</span></label>
+<input class="sr" type="radio" name="rating" id="r2"><label for="r2"><span class="sr">1 star</span></label>
+<input class="sr" type="radio" name="rating" id="r3"><label for="r3"><span class="sr">1.5 stars</span></label>
+<input class="sr" type="radio" name="rating" id="r4"><label for="r4"><span class="sr">2 stars</span></label>
+<input class="sr" type="radio" name="rating" id="r5"><label for="r5"><span class="sr">2.5 stars</span></label>
+<input class="sr" type="radio" name="rating" id="r6"><label for="r6"><span class="sr">3 stars</span></label>
+<input class="sr" type="radio" name="rating" id="r7"><label for="r7"><span class="sr">3.5 stars</span></label>
+<input class="sr" type="radio" name="rating" id="r8"><label for="r8"><span class="sr">4 stars</span></label>
+<input class="sr" type="radio" name="rating" id="r9"><label for="r9"><span class="sr">4.5 stars</span></label>
+<input class="sr" type="radio" name="rating" id="r10"><label for="r10"><span class="sr">5 stars</span></label>
+</div>
+</div>
+<span class="score" aria-hidden="true"></span>
+</div>
+</fieldset>
+
+<div class="demo-review">
+<p class="demo-review-head"><span class="demo-name">A review from another player</span><span class="demo-tag">Contains spoilers</span></p>
+<input class="sr" type="checkbox" id="spoiler">
+<p class="spoiler-text">Turns out the real treasure was the horse we bonded with along the way. Also, never trust a man with a plan.</p>
+<div class="demo-actions">
+<label class="text-btn reveal-btn" for="spoiler"><span class="reveal-show">Show spoiler</span><span class="reveal-hide">Hide it again</span></label>
+<input class="sr" type="checkbox" id="like"><label class="text-btn like-btn" for="like"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5s-7.3-4.5-9.3-9C1.3 8.2 3.3 4.5 6.8 4.5c2.1 0 3.5 1.1 4.2 2.3h2c.7-1.2 2.1-2.3 4.2-2.3 3.5 0 5.5 3.7 4.1 7-2 4.5-9.3 9-9.3 9z"/></svg><span class="like-text">Like</span></label>
+</div>
+</div>
+</div>
+
+<figure class="share">
+<img class="share-card" src="/img/share-card.webp" width="640" height="1138" alt="A Checkpoint share card: the Red Dead Redemption 2 cover, four stars and the review “You are a good man Arthur”, by @kinari_kun." loading="lazy" decoding="async">
+<figcaption>
+<h3>Then put it on your story</h3>
+<p>Any rating or review becomes an image sized for an Instagram or WhatsApp story, with the game’s cover front and centre. Share it, or save it to your photos.</p>
+</figcaption>
+</figure>
+</section>
+
+<section class="chapters invert" id="chapters" aria-labelledby="chapters-title">
+<div class="chapters-copy">
+<h2 id="chapters-title">Rate the parts, not just the whole</h2>
+<p>That one chapter you’ll never forget. The ending that split everyone. Players build a list of a game’s chapters and endings together, and you rate each one.</p>
+<p>Chapter names can give the story away, so they stay hidden until you choose to see them.</p>
+</div>
+<div class="chapter-demo">
+<input class="sr" type="checkbox" id="show-chapters">
+<ol class="chapter-list">
+<li><span class="ch-no">Chapter 1</span><span class="ch-name">Colter</span><span class="mini-stars m9" role="img" aria-label="4.5 stars"></span></li>
+<li><span class="ch-no">Chapter 2</span><span class="ch-name">Horseshoe Overlook</span><span class="mini-stars m8" role="img" aria-label="4 stars"></span></li>
+<li><span class="ch-no">Chapter 3</span><span class="ch-name">Clemens Point</span><span class="mini-stars m7" role="img" aria-label="3.5 stars"></span></li>
+<li><span class="ch-no">Chapter 4</span><span class="ch-name">Saint Denis</span><span class="mini-stars m10" role="img" aria-label="5 stars"></span></li>
+<li><span class="ch-no">Chapter 5</span><span class="ch-name">Guarma</span><span class="mini-stars m5" role="img" aria-label="2.5 stars"></span></li>
+<li><span class="ch-no">Chapter 6</span><span class="ch-name">Beaver Hollow</span><span class="mini-stars m9" role="img" aria-label="4.5 stars"></span></li>
+</ol>
+<div class="chapter-foot">
+<label class="text-btn" for="show-chapters"><span class="reveal-show">Show chapter names</span><span class="reveal-hide">Hide them</span></label>
+<span class="demo-note">Red Dead Redemption 2, with example ratings</span>
+</div>
+</div>
+</section>
+
+<section class="feature feature-flip" id="profile" aria-labelledby="profile-title">
+<picture>
+<source srcset="/img/profile.webp" media="(prefers-color-scheme: dark)">
+<img class="phone" src="/img/profile-light.webp" width="720" height="1566" alt="A Checkpoint profile: a Cyberpunk 2077 banner, counts of games, playing and reviews, followers, a pinned collection and favourite games." loading="lazy" decoding="async">
+</picture>
+<div class="feature-copy">
+<h2 id="profile-title">A profile that looks like you</h2>
+<p>Pin your four favourite games, pick your colour, and put a game you love in the banner. Your stats count the hours, the games per year, and the genres and platforms you keep coming back to.</p>
+</div>
+</section>
+
+<section class="appearance" id="appearance" aria-labelledby="appearance-title">
+<input class="sr" type="checkbox" role="switch" id="look" aria-label="Dark appearance">
+<div class="appearance-layer theme-light">
+<div class="appearance-copy">
+<h2 id="appearance-title">Light by day, dark by night</h2>
+<p>Checkpoint follows your phone’s setting, or you can pick one yourself. Flip the switch to see both.</p>
+<label class="switch" for="look"><span class="switch-word switch-light">Light</span><span class="switch-track"><span class="switch-thumb"></span></span><span class="switch-word switch-dark">Dark</span></label>
+</div>
+<img class="phone appearance-phone" src="/img/discover-light.webp" width="720" height="1566" alt="Checkpoint’s Discover screen: Popular now with Roblox, Grand Theft Auto V and Minecraft, and New releases below. The switch shows it in light or dark." loading="lazy" decoding="async">
+</div>
+<div class="appearance-layer appearance-night theme-dark" aria-hidden="true">
+<div class="appearance-copy">
+<h2>Light by day, dark by night</h2>
+<p>Checkpoint follows your phone’s setting, or you can pick one yourself. Flip the switch to see both.</p>
+<label class="switch" for="look"><span class="switch-word switch-light">Light</span><span class="switch-track"><span class="switch-thumb"></span></span><span class="switch-word switch-dark">Dark</span></label>
+</div>
+<img class="phone appearance-phone" src="/img/discover.webp" width="720" height="1566" alt="" loading="lazy" decoding="async">
+</div>
+</section>
+
+<section class="details" aria-labelledby="details-title">
+<h2 id="details-title">Also in Checkpoint</h2>
+<ul class="details-list">
+<li><h3>Collections</h3><p>Rank your all-time favourites, plan a backlog, or gather games around a theme. Public or private.</p></li>
+<li><h3>Your feed</h3><p>See what the people you follow are rating and reviewing.</p></li>
+<li><h3>Notifications</h3><p>Know when someone follows you, likes your review or replies.</p></li>
+<li><h3>Browse by genre and platform</h3><p>Narrow lists like Highly rated down to the genres and platforms you play.</p></li>
+<li><h3>Blocking and reports</h3><p>Block anyone, and report reviews or comments that cross the line.</p></li>
+<li><h3>Your data</h3><p>Delete your account and everything in it from inside the app, any time.</p></li>
+</ul>
+</section>
+
+<section class="closing" aria-labelledby="closing-title">
+<svg class="closing-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M14 0H26V4H92L76 30L92 56H26V100H14Z" fill="currentColor"/></svg>
+<h2 id="closing-title">Checkpoint is in testing now, and coming soon to Android and iPhone.</h2>
+<p>When it’s out, the store links will be right here.</p>
+</section>
+</main>
+<footer class="site-footer">
+<nav aria-label="Legal and contact">
+<ul>
+  <li><a href="/privacy.html">Privacy policy</a></li>
+  <li><a href="/terms.html">Terms of use</a></li>
+  <li><a href="/delete-account.html">Delete your account</a></li>
+  <li><a href="mailto:saikinshuk.kontala@gmail.com">Contact</a></li>
+</ul>
+</nav>
+<p>Game information from IGDB.com.</p>
+<p class="trademarks">Android is a trademark of Google LLC. iPhone is a trademark of Apple Inc., registered in the U.S. and other countries.</p>
+</footer>
+</body>
+</html>
