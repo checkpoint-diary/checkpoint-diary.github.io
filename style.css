@@ -750,8 +750,8 @@ body.landing { overflow-x: clip; }
 }
 .switch-word { color: var(--text-secondary); font-size: 0.9375rem; }
 .switch-light,
-.appearance:has(#look:checked) .switch-dark { color: var(--text-primary); font-weight: 600; }
-.appearance:has(#look:checked) .switch-light { color: var(--text-secondary); font-weight: 400; }
+:is(.appearance:has(#look:checked), .hero:has(#hero-look:checked)) .switch-dark { color: var(--text-primary); font-weight: 600; }
+:is(.appearance:has(#look:checked), .hero:has(#hero-look:checked)) .switch-light { color: var(--text-secondary); font-weight: 400; }
 
 .switch-track {
   position: relative;
@@ -772,9 +772,9 @@ body.landing { overflow-x: clip; }
   transition: transform 450ms cubic-bezier(0.3, 1.3, 0.5, 1), width 150ms ease-out;
 }
 .switch:active .switch-thumb { width: 1.875rem; }
-.appearance:has(#look:checked) .switch-thumb { transform: translateX(1.5rem); }
-.appearance:has(#look:checked) .switch:active .switch-thumb { transform: translateX(1.125rem); }
-.appearance:has(#look:focus-visible) .switch-track {
+:is(.appearance:has(#look:checked), .hero:has(#hero-look:checked)) .switch-thumb { transform: translateX(1.5rem); }
+:is(.appearance:has(#look:checked), .hero:has(#hero-look:checked)) .switch:active .switch-thumb { transform: translateX(1.125rem); }
+:is(.appearance:has(#look:focus-visible), .hero:has(#hero-look:focus-visible)) .switch-track {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
@@ -824,9 +824,12 @@ body.landing { overflow-x: clip; }
 .trademarks { font-size: 0.75rem; }
 
 /* Phones and small tablets. There's no room for two phones side by side,
- * so the hero keeps the idea in one: the same screen, light on the left
- * half and dark on the right, meeting at a seam down the middle. Every
- * phone is shown whole, and the words come before each picture. */
+ * so the hero shows one, in light, with a switch under it that sweeps the
+ * dark version across, like the band further down. Every phone is shown
+ * whole, and the words come before each picture. */
+
+.hero-look,
+.hero-switch { display: none; }
 
 @media (max-width: 55.99rem) {
   .hero {
@@ -845,8 +848,20 @@ body.landing { overflow-x: clip; }
     margin: 0;
   }
   .hero .hero-night-phone {
-    clip-path: inset(0 0 0 50% round 0 calc(var(--ph) * 0.15) calc(var(--ph) * 0.15) 0);
+    clip-path: inset(0 100% 0 0 round calc(var(--ph) * 0.15));
     box-shadow: none;
+    transition: clip-path 700ms cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  .hero:has(#hero-look:checked) .hero-night-phone {
+    clip-path: inset(0 0 0 0 round calc(var(--ph) * 0.15));
+  }
+  .hero-look { display: block; }
+  .hero-switch {
+    display: inline-flex;
+    grid-column: content-start / content-end;
+    grid-row: 3;
+    justify-self: center;
+    margin-top: 1.25rem;
   }
   .hero h1 { font-size: clamp(2.75rem, 12.5vw, 4.625rem); }
 
@@ -874,6 +889,14 @@ body.landing { overflow-x: clip; }
 }
 @media (prefers-reduced-motion: no-preference) and (max-width: 55.99rem) {
   .hero-night-phone { animation-delay: 120ms; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 55.99rem) {
+  .hero .hero-night-phone {
+    clip-path: none;
+    opacity: 0;
+    transition: opacity 200ms ease;
+  }
+  .hero:has(#hero-look:checked) .hero-night-phone { clip-path: none; opacity: 1; }
 }
 
 @media (min-width: 40rem) {
