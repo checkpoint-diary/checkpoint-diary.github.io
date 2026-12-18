@@ -241,10 +241,9 @@ body.landing { overflow-x: clip; }
   color: var(--text-primary);
 }
 
-/* On a phone the links get their own row under the wordmark; from 60rem
- * they join it, after a rule. */
-.landing .site-header { flex-wrap: wrap; row-gap: 0; }
-.site-nav { flex-basis: 100%; }
+/* The section links join the wordmark, after a rule, once there's room
+ * (60rem); a phone page is one short scroll without them. */
+.site-nav { display: none; }
 .site-nav ul {
   display: flex;
   gap: 1.5rem;
@@ -358,7 +357,7 @@ body.landing { overflow-x: clip; }
 .theme-dark.phone,
 .theme-dark .phone {
   box-shadow:
-    0 0 0 1px rgb(255 255 255 / 0.07),
+    0 0 0 1px rgb(255 255 255 / 0.14),
     0 1.75rem 3rem -1.5rem rgb(0 0 0 / 0.8);
 }
 
@@ -824,41 +823,40 @@ body.landing { overflow-x: clip; }
 
 .trademarks { font-size: 0.75rem; }
 
-/* Phones and small tablets. Full screenshots would each fill the screen,
- * so below the hero they show the top of the screen, where the content is,
- * and fade into the page, like the phones in the hero sink into the fold.
- * The words come before the picture. */
+/* Phones and small tablets. There's no room for two phones side by side,
+ * so the hero keeps the idea in one: the same screen, light on the left
+ * half and dark on the right, meeting at a seam down the middle. Every
+ * phone is shown whole, and the words come before each picture. */
 
 @media (max-width: 55.99rem) {
   .hero {
-    --ph: min(43vw, 15rem);
-    grid-template-columns:
-      [full-start] var(--gutter) [content-start] 1fr 0.5rem [seam] 0.5rem 1fr [content-end] var(--gutter) [full-end];
-    padding-top: 8rem;
+    --ph: min(64vw, 16rem);
+    grid-template-columns: [full-start] var(--gutter) [content-start] 1fr [content-end] var(--gutter) [full-end];
+    padding: 6rem 0 3rem;
   }
-  .hero-copy { padding-bottom: 2.5rem; }
+  .hero-night { display: none; }
   .hero h1 { margin-bottom: 1.25rem; }
   .lede { margin-bottom: 2rem; font-size: 1.0625rem; }
-  .hero .phone { margin-bottom: calc(var(--ph) * -0.75); }
-  .hero .hero-day-phone { margin-top: 2rem; }
-  .hero .hero-night-phone { margin-top: 4rem; }
-  .details-list li { padding-block: 1rem; }
+  .hero-copy { padding-bottom: 3.5rem; }
+  .hero .phone {
+    grid-column: content-start / content-end;
+    grid-row: 2;
+    justify-self: center;
+    margin: 0;
+  }
+  .hero .hero-night-phone {
+    clip-path: inset(0 0 0 50% round 0 calc(var(--ph) * 0.15) calc(var(--ph) * 0.15) 0);
+    box-shadow: none;
+  }
+  .hero h1 { font-size: clamp(2.75rem, 12.5vw, 4.625rem); }
 
   .landing main > section:not(.hero) { margin-top: 5.5rem; }
   .feature, .reviews, .chapters, .appearance-layer { gap: 2.5rem; }
   .feature picture { order: 2; }
-
-  .feature .phone,
-  .appearance-phone {
-    aspect-ratio: 720 / 1000;
-    object-fit: cover;
-    object-position: top;
-    -webkit-mask-image: linear-gradient(rgb(0 0 0) 60%, rgb(0 0 0 / 0));
-    mask-image: linear-gradient(rgb(0 0 0) 60%, rgb(0 0 0 / 0));
-  }
   .feature picture,
-  .appearance-phone { width: min(78vw, 19rem); }
-  .appearance-layer { padding-block: 4.5rem 3rem; }
+  .appearance-phone { width: min(64vw, 16rem); }
+  .appearance-layer { padding-block: 4.5rem; }
+  .details-list li { padding-block: 1rem; }
 
   .share { grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1.25rem; }
   .share h3 { font-size: 1.375rem; }
@@ -873,6 +871,9 @@ body.landing { overflow-x: clip; }
   .hero-night-phone { animation: rise 1000ms 240ms cubic-bezier(0.16, 1, 0.3, 1) both; }
   @keyframes arrive { from { opacity: 0; transform: translateY(0.75rem); } }
   @keyframes rise { from { opacity: 0; transform: translateY(3rem); } }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 55.99rem) {
+  .hero-night-phone { animation-delay: 120ms; }
 }
 
 @media (min-width: 40rem) {
@@ -931,8 +932,7 @@ body.landing { overflow-x: clip; }
 }
 
 @media (min-width: 60rem) {
-  .landing .site-header { flex-wrap: nowrap; }
-  .site-nav { flex-basis: auto; }
+  .site-nav { display: block; }
   .site-nav ul {
     gap: 1.75rem;
     padding-inline-start: 2rem;
