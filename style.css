@@ -241,13 +241,15 @@ body.landing { overflow-x: clip; }
   color: var(--text-primary);
 }
 
-.site-nav { display: none; }
+/* On a phone the links get their own row under the wordmark; from 60rem
+ * they join it, after a rule. */
+.landing .site-header { flex-wrap: wrap; row-gap: 0; }
+.site-nav { flex-basis: 100%; }
 .site-nav ul {
   display: flex;
-  gap: 1.75rem;
+  gap: 1.5rem;
   margin: 0;
-  padding: 0 0 0 2rem;
-  border-inline-start: 1px solid var(--border);
+  padding: 0;
   list-style: none;
 }
 .site-nav a {
@@ -822,6 +824,47 @@ body.landing { overflow-x: clip; }
 
 .trademarks { font-size: 0.75rem; }
 
+/* Phones and small tablets. Full screenshots would each fill the screen,
+ * so below the hero they show the top of the screen, where the content is,
+ * and fade into the page, like the phones in the hero sink into the fold.
+ * The words come before the picture. */
+
+@media (max-width: 55.99rem) {
+  .hero {
+    --ph: min(43vw, 15rem);
+    grid-template-columns:
+      [full-start] var(--gutter) [content-start] 1fr 0.5rem [seam] 0.5rem 1fr [content-end] var(--gutter) [full-end];
+    padding-top: 8rem;
+  }
+  .hero-copy { padding-bottom: 2.5rem; }
+  .hero h1 { margin-bottom: 1.25rem; }
+  .lede { margin-bottom: 2rem; font-size: 1.0625rem; }
+  .hero .phone { margin-bottom: calc(var(--ph) * -0.75); }
+  .hero .hero-day-phone { margin-top: 2rem; }
+  .hero .hero-night-phone { margin-top: 4rem; }
+  .details-list li { padding-block: 1rem; }
+
+  .landing main > section:not(.hero) { margin-top: 5.5rem; }
+  .feature, .reviews, .chapters, .appearance-layer { gap: 2.5rem; }
+  .feature picture { order: 2; }
+
+  .feature .phone,
+  .appearance-phone {
+    aspect-ratio: 720 / 1000;
+    object-fit: cover;
+    object-position: top;
+    -webkit-mask-image: linear-gradient(rgb(0 0 0) 60%, rgb(0 0 0 / 0));
+    mask-image: linear-gradient(rgb(0 0 0) 60%, rgb(0 0 0 / 0));
+  }
+  .feature picture,
+  .appearance-phone { width: min(78vw, 19rem); }
+  .appearance-layer { padding-block: 4.5rem 3rem; }
+
+  .share { grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1.25rem; }
+  .share h3 { font-size: 1.375rem; }
+  .share p { font-size: 0.9375rem; }
+}
+
 /* The one moment of motion: the hero arrives. */
 
 @media (prefers-reduced-motion: no-preference) {
@@ -888,7 +931,13 @@ body.landing { overflow-x: clip; }
 }
 
 @media (min-width: 60rem) {
-  .site-nav { display: block; }
+  .landing .site-header { flex-wrap: nowrap; }
+  .site-nav { flex-basis: auto; }
+  .site-nav ul {
+    gap: 1.75rem;
+    padding-inline-start: 2rem;
+    border-inline-start: 1px solid var(--border);
+  }
 }
 
 /* Legal pages and the 404 page */
